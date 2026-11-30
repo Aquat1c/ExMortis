@@ -76,7 +76,7 @@ Check the file before you put it in the game's folder. The manual's section 3 ha
 To check that your `dinput8.dll` is the one from the `[beta-7]` release, compare its SHA-256:
 
 ```text
-1DC78B284829509C3E8BF1AC820B1C267D2AF02C4CE802C609BEC68B083F34BB  dinput8.dll
+6A29BF779B6D75C98C70993D8DFBF3487620244FCA0A55778068E5E32B682985  dinput8.dll
 ```
 
 In PowerShell: `Get-FileHash dinput8.dll`
