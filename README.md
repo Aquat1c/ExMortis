@@ -2,7 +2,7 @@
 
 A mod for the Steam version of **Nitroplus Blasterz: Heroines Infinite Duel**. It adds rollback netplay, rooms with spectating, its own Ranked mode, replays of online matches, training tools and custom colours. Everything is in the game's own menus, in English and Japanese. There is no launcher.
 
-Version: `[beta-7]`
+Version: `[1.0.0]`
 
 - **Download:** the newest zip is on the [Releases page](https://github.com/Aquat1c/ExMortis/releases/latest). It holds `dinput8.dll` and the manuals.
 - **Manual:** [ExMortis-Manual.pdf](ExMortis-Manual.pdf). Japanese manual (日本語マニュアル): [ExMortis-Manual.ja.pdf](ExMortis-Manual.ja.pdf). The manual covers every menu in detail.
@@ -21,8 +21,7 @@ Version: `[beta-7]`
 10. [Controls](#controls)
 11. [FAQ](#faq)
 12. [Reporting a problem](#reporting-a-problem)
-13. [Known issues](#known-issues)
-14. [Credits and licences](#credits-and-licences)
+13. [Credits and licences](#credits-and-licences)
 
 ## What it adds
 
@@ -44,7 +43,7 @@ Version: `[beta-7]`
 ## Requirements
 
 - The current Steam version of the game, on Windows 10 or 11. On any other version the mod's menus, netplay and controls stay off.
-- Everyone you play with needs the same `dinput8.dll`, byte for byte. The version is in the window title: `+ExMortis [beta-7]`.
+- Releases play together online when the first two numbers of their versions match: 1.0.0 plays 1.0.2, but not 1.1.0. Test builds play only with the same file. The version is in the window title: `+ExMortis [1.0.0]`.
 - Players without the mod cannot play with you. They see your room in the list, but they are asked to leave it.
 - The game itself is not included.
 
@@ -58,7 +57,7 @@ Version: `[beta-7]`
 4. Put `dinput8.dll` next to `Nitroplus Blasterz.exe`.
 5. Start the game from Steam as usual.
 
-The window title now shows `+ExMortis [beta-7]`. A `dinput8.dll` from another mod cannot be used with this one. Keep a copy of it before you replace it.
+The window title now shows `+ExMortis [1.0.0]`. A `dinput8.dll` from another mod cannot be used with this one. Keep a copy of it before you replace it.
 
 The mod keeps everything in an `exmortis` folder next to the game, including its own copy of your save. The game's own save is never written. To start the copy again from the game's save, close the game and delete `exmortis\SaveData.dat`.
 
@@ -73,17 +72,17 @@ A browser or an antivirus tool may warn about a new mod file. That is a caution 
 
 Check the file before you put it in the game's folder. The manual's section 3 has the full steps.
 
-To check that your `dinput8.dll` is the one from the `[beta-7]` release, compare its SHA-256:
+To check that your `dinput8.dll` is the one from the `[1.0.0]` release, compare its SHA-256:
 
 ```text
-6A29BF779B6D75C98C70993D8DFBF3487620244FCA0A55778068E5E32B682985  dinput8.dll
+39520595CBFFC0FE91CBE231D64F1A67A290AD07FA4F36A8CF309083282AB39C  dinput8.dll
 ```
 
 In PowerShell: `Get-FileHash dinput8.dll`
 
 ### Update
 
-Once per launch the mod checks for a newer release. If one exists, the window title adds `(UPDATE AVAILABLE)`. Nothing is downloaded by itself. Close the game, replace `dinput8.dll` with the new one and keep the `exmortis` folder: it holds your settings, replays, colours and rating.
+Once per launch the mod checks for a newer release. If one exists, the window title adds `(UPDATE AVAILABLE)` and the title screen says so. If its first or second number is higher, the title adds `(UPDATE NEEDED FOR ONLINE PLAY)`: players on it cannot play with you until you update. Nothing is downloaded by itself. Close the game, replace `dinput8.dll` with the new one and keep the `exmortis` folder: it holds your settings, replays, colours and rating.
 
 ### Uninstall
 
@@ -106,7 +105,7 @@ Every online fight uses rollback, up to 20 frames, the same for everyone. There 
 - **AUTO PASS** (under PASS) is your own. While it is On, your turn goes to the next player in the queue, as long as someone waiting wants to play.
 - **Your turn passes after 15 seconds** if you have not pressed READY and someone waiting wants to play.
 - A player whose game stops responding shows a crossed link icon on the host's room page after 10 seconds, and is removed after 30 seconds.
-- **Practice rooms** have no round timer and refill health, power and partner meter after each combo. Start opens a pause window on your PC only. No replay is saved.
+- **Practice rooms** have no round timer. Health refills after each combo, and power and partner meter after any use. Start opens a pause window on your PC only. No replay is saved.
 - After a match both players choose **Rematch**, **Character Selection** or **Return** within 30 seconds.
 - During an online match the window cannot be dragged or resized. Maximize, minimize, close and Alt+Tab still work.
 
@@ -131,7 +130,7 @@ A delay you step with these keys is remembered for that opponent.
 
 ## Ranked
 
-Open **Network > RANKED MATCH**. Everyone on the same mod build shares one lobby for up to 240 players. It takes the place of the game's Ranked Match while the mod is installed. Your original Ranked VP stays untouched.
+Open **Network > RANKED MATCH**. Everyone whose version plays with yours shares one lobby for up to 240 players. It takes the place of the game's Ranked Match while the mod is installed. Your original Ranked VP stays untouched.
 
 - **PLAYERS:** everyone who is free. Confirm on a player challenges them. They have 20 seconds to accept. Confirm on your own row starts Ranked Training while you wait.
 - **MATCHES:** the sets being played. Confirm watches one.
@@ -150,7 +149,7 @@ Press Start in Training. The **Practice** and **Display** tabs are new: save sta
 
 - **Al Azif Ex Mortis** is on the Fighters tab in Training from the main menu, for you and for the dummy. She starts with her own two partners, and you can change them like anyone's. Save State is not available while she is in the fight.
 - **Reversals:** **Opponent** tab > **Reversal**. Pick a moment, tick moves and set a **Delay** of 0 to 10 frames.
-- **Dummy recordings** can be 99 seconds long and come back the next time you start the game.
+- **Dummy recordings** can be 99 seconds long and come back the next time you start the game. **Record** and **Playback** can go on a key or a pad button, to start and stop them without the menu.
 - The Display tab's switches also work in replays, BATTLE LOG and LEGACY included.
 
 | Key | Action |
@@ -161,15 +160,15 @@ Press Start in Training. The **Practice** and **Display** tabs are new: save sta
 | F7 | Frame Step |
 | F8 (hold) | Rewind through the last 10 seconds |
 
-The keys can be changed in **Keyboard Config > Battle Controls**, where a **Show Hitboxes** row waits for a key of your choice.
+The keys can be changed in Keyboard Config, on the Battle list, where **Show Hitboxes**, **Record** and **Playback** rows wait for a key of your choice. Record and Playback can also take a pad button in Button Config.
 
 ## Replays
 
-- **Save every match:** **Options > Game > Save Replays** (off by default).
+- **Save every match:** **Options > Game > Save Replays** (on by default). Each tab keeps your newest 1000. **Keep** stores one for good.
 - **Save one match:** press Start on the **Save Replay** line of the online result screen.
 - Watch them in **Network > Replay Theater**, with a position bar, speed control, frame steps and **Take Control** (play one fighter on from any frame).
 - The files are in `exmortis\replays`. To add one, drag a `.nbreplay` file onto the game window.
-- A replay from another mod build still plays, but it is not checked and can play differently from the real match.
+- A replay from a version that does not play online with yours still plays, but it is not checked and can play differently from the real match.
 
 ## Custom colours
 
@@ -182,9 +181,9 @@ Every fighter gets the five colours the game never shows as `Color 22` to `Color
 
 ## Controls
 
-- **Keyboard Config** (Options, or the pause menu in Training and Versus) has two lists: **Battle Controls** and **Menu Controls**. Menus never read the battle keys, so changing your battle layout does not move Confirm or Back.
+- **Keyboard Config** (Options, or the pause menu in Training and Versus) has two lists, **Battle** and **Menu**, switched with **What to Bind**. Menus never read the battle keys, so changing your battle layout does not move Confirm or Back.
 - Two players can change their keys at the same time, each in their own column.
-- **Button Config** gives pads their own menu buttons, which fixes Confirm and Back on PlayStation pads. L3 and R3 can be bound.
+- **Button Config** gives pads their own menu buttons, which fixes Confirm and Back on PlayStation pads. L3 and R3 can be bound, and Record and Playback can take any button.
 - The default keys are in the manual's section 12.
 
 ## FAQ
@@ -194,35 +193,25 @@ Every fighter gets the five colours the game never shows as `Color 22` to `Color
 | The window title does not show `+ExMortis` | `dinput8.dll` must be next to `Nitroplus Blasterz.exe`, it must be this one and not another mod's, and the game must be the current Steam version. |
 | The download is blocked, or `dinput8.dll` disappears | Your browser or antivirus flagged a new file. See [If the file is blocked](#if-the-file-is-blocked). |
 | A fight started by itself in the Network menu | The Performance Test. Let it finish, or press Start to skip it. |
-| I cannot see my friend's room, a room refuses me, or my friend is not in the Ranked lobby | You do not have the same mod file. Both of you install the same `dinput8.dll`. |
+| I cannot see my friend's room, a room refuses me, or my friend is not in the Ranked lobby | Your versions do not play together. Both of you install the same version. |
 | Can I play with people who do not have the mod? | No. They see your room in the list but are asked to leave it. |
 | The delay number is yellow | Your connection needs more than 5 frames. Expect more rollback. |
 | My settings, replays or colours are gone after an update | They are in the `exmortis` folder. Keep it when you replace the DLL. |
 | My unlocks are missing | The mod uses its own copy of your save, taken the first time it ran. |
 | Alt+Enter does nothing | It is refused during online matches, watches, replays, loading and in Fullscreen. |
 | How do I stream it with OBS? | Use Game Capture, or Window Capture with Capture Method set to "Windows 10 (1903 and up)". |
-| `The games fell out of sync. The match was stopped.` | A desync. Please report it. |
+| `The games fell out of sync. The match was stopped.` | A desync. [Reporting a problem](#reporting-a-problem) says what to send. |
 | How do I go back to the original game? | Delete `dinput8.dll`. |
 
 ## Reporting a problem
 
-Logging is always on. After a problem, **before** you start the game many more times, copy the files below from the `exmortis` folder.
+1. Turn **Logging** on in **Options > Game**.
+2. Play until the problem happens again.
+3. Close the game, zip the `exmortis` folder next to the game and send it. For a desync, ask your opponent for theirs too.
 
-### What to send
+Logging also keeps the latest part of the session from before you turned it on, so turning it on right after a problem still helps. A crash report goes to `exmortis\diagnostics` even with Logging off.
 
-1. `exmortis.log` and `exmortis.log.1` to `exmortis.log.5`.
-2. `bootstrap.log`. If it is missing, the newest `exmortis-bootstrap-*.log` in your `%TEMP%` folder.
-3. `exmortis.ini`.
-4. From `diagnostics\`: the folder of the problem and `exits.log`. If you are not sure, send the whole folder.
-5. For a desync: the `state-...-desync-...` files with their `.spans.txt` and `.inputs.txt`. Ask your opponent for theirs too.
-6. For a replay problem: the `.nbreplay` file.
-
-Zip them and add the time, what you were doing, whether you were playing or watching, and the window title. A screenshot or a short video helps. These files can hold Steam ids, player names and game memory, so send them privately to the person who looks into it.
-
-## Known issues
-
-- **The game may still freeze occasionally.** If it happens, send us the logs listed under [What to send](#what-to-send).
-- **Practice rooms with three or more players** still need more testing. Tell us if Leave, the refill options or the rotation behave oddly there.
+Add the time, what you were doing, whether you were playing or watching, and the window title. A screenshot or a short video helps. The folder can hold Steam ids, player names and game memory, so send it privately to the person who looks into it.
 
 ## Credits and licences
 
@@ -230,6 +219,6 @@ Zip them and add the time, what you were doing, whether you were playing or watc
 - **Armonté and the AH3 mod developers**: their mod was the model for much of this one, and they helped during development.
 - **The GekkoNet developers** (Jamie Meyer and contributors): GekkoNet is the rollback netcode library ExMortis is built on.
 
-The full list of included work and the licence texts are in sections 19 and 20 of the manual.
+The full list of included work and the licence texts are in sections 18 and 19 of the manual.
 
 ExMortis is an unofficial, fan-made mod. It is not made, endorsed or supported by EXAMU, Nitroplus, Marvelous or XSEED Games. It contains no part of the game.
